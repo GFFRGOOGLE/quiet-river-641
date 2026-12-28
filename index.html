@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Переверни</title>
+<title>Этап 13</title>
 <meta name="theme-color" content="#8ef0cb">
 <style>
 :root{--bg1:#0e1b18;--bg2:#1f3e34;--accent:#8ef0cb;--accent2:#ffd36e;--card:rgba(240,255,250,.08);--text:#fff8f2;--muted:#dccbd8}
@@ -60,54 +60,127 @@ button:hover,.next:hover{transform:translateY(-2px)}
 .small{margin:12px 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
 .footer{margin-top:26px;color:var(--muted);font-size:.78rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.choice-btn{width:100%;justify-content:center;min-height:56px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.choice-btn:hover{border-color:var(--accent)}
+.order-slots{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:10px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;background:rgba(0,0,0,.16)}
+.order-slot{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:1.2rem}
+.order-slot.filled{background:var(--accent);color:#1a1018}
+.letter-btn{width:46px;height:46px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--text);font-weight:800;font-size:1.15rem}
+.letter-btn:disabled{opacity:.25}
+.qr-grid{display:grid;grid-template-columns:repeat(2,1fr);width:min(240px,70vw);margin:12px auto;background:#fff;padding:8px;border-radius:14px;overflow:hidden}
+.qr-tile{display:block;width:100%;height:auto;cursor:pointer;border:2px solid transparent}
+.qr-tile.sel{border-color:var(--accent)}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="p-rings">
 <div class="pattern"></div><div class="orb one"></div><div class="orb two"></div>
 <main class="page">
-  <div class="topbar"><div class="brand"><span class="sigil">21</span><b>Квест для Ариши</b></div><div class="steps" aria-label="Этап 13 из 14"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div>
+  <div class="topbar"><div class="brand"><span class="sigil">21</span><b>Лунный сад</b></div><div class="steps" aria-label="Этап 13 из 14"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div>
   <section class="card">
     <div class="kicker">Этап 13 из 14</div>
-    <h1>Переверни</h1>
-    <p class="question">Какое число становится меньше, если его перевернуть?</p>
+    <h1>Этап 13</h1>
+    <p class="question">Этап 13</p>
     <form id="quiz" novalidate>
-      <label for="answer">Твой ответ</label>
-      <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши ответ..." required>
-      <div class="actions"><button class="primary" type="submit">Проверить</button><button class="ghost" id="hintBtn" type="button">Подсказка</button></div>
-      <p class="hint" id="hint" hidden>Переверни цифру.</p>
+      <div id="taskBox"></div>
+      <div class="actions"><button class="primary" id="checkBtn" type="submit">Проверить</button><button class="ghost" id="hintBtn" type="button">Подсказка</button></div>
+      <p class="hint" id="hint" hidden></p>
       <p class="error" id="error" aria-live="polite"></p>
     </form>
     <div class="success" id="success" hidden>
       <div class="success-mark">Верно!</div>
-      <p class="clue">Переворот удался. Осталась последняя загадка.</p>
-      <div class="qr-wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2CAIAAABk3in+AAAFbUlEQVR4nO3dsY7TUBBA0Q2id43E/38ZEnW+wLTbYBDmaa7tc/pNsk6uXjOa99r3/QOo+jL9AYAjEoU0iUKaRCFNopAmUUiTKKRJFNIkCmkShTSJQppEIU2ikCZRSJMopEkU0iQKaRKFNIlCmkQhTaKQJlFIkyikSRTSJAppEoU0iUKaRCFNopD2dd1Lb9+/fdzL+8fPf/5/j//2jHXvO/XKV/Re9v06RSFNopAmUUiTKKRJFNIkCmkShTSJQppE4anTRVPTGGecmXo5M3vUfJJT01T3+22c4RSFNIlCmkQhTaKQJlFIkyikSRTSJAppEoW0semiY1ecxWl+5nXzUlO25HNexykKaRKFNIlCmkQhTaKQJlFIkyikSRTSJApp0emiK1q36ed+94jx95yikCZRSJMopEkU0iQKaRKFNIlCmkQhTaKQZrro0bNHzW09fOYUhTSJQppEIU2ikCZRSJMopEkU0iQKaRKFtOh00RWnXs5MCK2bPTq27pXXeSc/1TpOUUiTKKRJFNIkCmkShTSJQppEIU2ikCZRSBubLnLb198/janZoyl+G585RSFNopAmUUiTKKRJFNIkCmkShTSJQppEIe217/v0Z+APpu4+c+dagVMU0iQKaRKFNIlCmkQhTaKQJlFIkyikSRSeurvoivt47jfHM3Vf2xnNm+C2od+kUxTSJAppEoU0iUKaRCFNopAmUUiTKKRJFJ46XbRuVmPdnMe6eZp1/++xqVc+1pxM2pZ9qjOcopAmUUiTKKRJFNIkCmkShTSJQppEIU2ikDa2u+iKMyLN973fk1xnSz6NY05RSJMopEkU0iQKaRKFNIlCmkQhTaKQJlF46nRRc77kWHPv0bGpLVBTN4U1v991nKKQJlFIkyikSRTSJAppEoU0iUKaRCFNopD22vd90Us3dwg1J2bWvW/zaUzdyHbG1G/DKQppEoU0iUKaRCFNopAmUUiTKKRJFNIkCk/dXdScxWnejbXuWTW/haZt6O6zY05RSJMopEkU0iQKaRKFNIlCmkQhTaKQJlF46nRRc3fR/Tb9XHEb07HmVqRtaPbIKQppEoU0iUKaRCFNopAmUUiTKKRJFNIkCk+9GW2dK+4uas4AHWvueTrjihuVnKKQJlFIkyikSRTSJAppEoU0iUKaRCFNovDU6aLm9pqp2aPmPp517zvlPfTLWccpCmkShTSJQppEIU2ikCZRSJMopEkU0iQKT70ZbWoa48z72hJU+BaueOPee9n/6xSFNIlCmkQhTaKQJlFIkyikSRTSJAppEoWnThddcfPN/e7Vat591twS1OQUhTSJQppEIU2ikCZRSJMopEkU0iQKaRKFp04XHWtOkEzdQXbFbT3r3pfPnKKQJlFIkyikSRTSJAppEoU0iUKaRCFNopA2Nl107H5zLVPbeqY2SN1vc9UUpyikSRTSJAppEoU0iUKaRCFNopAmUUiTKKRFp4vu58yWoHWzR2deeWrP07bsRrbmXJpTFNIkCmkShTSJQppEIU2ikCZRSJMopEkU0kwX/TdnJoTWzR5NTSZNzQBtJ57V8d9OTYA5RSFNopAmUUiTKKRJFNIkCmkShTSJQppEIS06XTS1J+aMdft47vfKzZvv3slfnVMU0iQKaRKFNIlCmkQhTaKQJlFIkyikSRTSxqaL1s2XTFl369bUs2rOAF1xmuoMpyikSRTSJAppEoU0iUKaRCFNopAmUUiTKKS99n2f/gzAbzlFIU2ikCZRSJMopEkU0iQKaRKFNIlCmkQhTaKQJlFIkyikSRTSJAppEoU0iUKaRCFNopAmUUiTKKRJFNIkCmkShTSJQppEIU2ikCZRSJMopEkUPsp+AZT5pLLl1Eh+AAAAAElFTkSuQmCC" alt="QR-код следующего этапа"><p>Можно отсканировать QR с другого устройства или открыть ссылку ниже</p></div>
+      <p class="clue">Верно! Следующая часть уже ждёт.</p>
+      <div class="qr-wrap"><img src="qr.png" alt="QR-код следующего этапа"><p>Можно отсканировать QR с другого устройства или открыть ссылку ниже</p></div>
       <div><a class="next" href="https://clck.ru/3XtUDb">Этап 14</a></div>
-      <p class="small">Ответ засчитан. Следующая загадка уже ждёт.</p>
+      <p class="small">Ответ засчитан. Следующая часть уже ждёт.</p>
     </div>
   </section>
-  <div class="footer">Квест для Ариши · этап 13 из 14</div>
+  <div class="footer">Лунный сад · этап 13 из 14</div>
 </main>
 <script>
 (function(){
-  var accepted = ["9", "девять"];
+  var TASKS = [{"type": "text", "q": "Сколько будет 26 × 10 + 17 − 11?", "hint": "Сначала умножение, потом сложение и вычитание.", "answers": ["266"]}, {"type": "choice", "q": "Что больше: 9 × 16 + 16 или 10 × 5 − 26?", "hint": "Посчитай оба выражения.", "options": [{"text": "160", "ok": true}, {"text": "24", "ok": false}, {"text": "Равны", "ok": false}]}, {"type": "order", "q": "Собери слово из перемешанных букв.", "hint": "Первая буква: П", "word": "праздник", "answers": ["праздник"]}];
+  var current = Math.floor(Math.random() * TASKS.length);
+  var wrong = 0;
   var form = document.getElementById('quiz');
-  var input = document.getElementById('answer');
+  var box = document.getElementById('taskBox');
   var error = document.getElementById('error');
   var hint = document.getElementById('hint');
+  var hintBtn = document.getElementById('hintBtn');
+  var checkBtn = document.getElementById('checkBtn');
   var success = document.getElementById('success');
-  function norm(v){ return v.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,''); }
+  function norm(v){ return String(v).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,''); }
+  function win(){ error.textContent=''; form.hidden=true; success.hidden=false; success.scrollIntoView({behavior:'smooth',block:'center'}); }
+  function fail(msg){
+    wrong++;
+    if (wrong >= 3) {
+      wrong = 0;
+      var next = current;
+      while (next === current && TASKS.length > 1) next = Math.floor(Math.random() * TASKS.length);
+      current = next;
+      render();
+      error.textContent = 'Задание изменилось. Попробуй новое.';
+    } else {
+      error.textContent = msg + ' Осталось попыток: ' + (3 - wrong) + '.';
+    }
+  }
+  function optionButtons(t){
+    var html = '<div class="choice-grid">';
+    for (var i=0;i<t.options.length;i++) {
+      html += '<button class="choice-btn" type="button" data-ok="' + (t.options[i].ok ? '1' : '0') + '">' + t.options[i].text + '</button>';
+    }
+    return html + '</div>';
+  }
+  function render(){
+    var t = TASKS[current];
+    document.querySelector('.question').textContent = t.q;
+    hint.textContent = t.hint || '';
+    hint.hidden = true;
+    error.textContent = '';
+    box.innerHTML = '';
+    checkBtn.style.display = 'inline-flex';
+    if (t.type === 'text') {
+      box.innerHTML = '<label for="answer">Твой ответ</label><input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши ответ..." required>';
+    } else if (t.type === 'choice') {
+      box.innerHTML = '<label>Выбери вариант ответа</label>' + optionButtons(t);
+      checkBtn.style.display = 'none';
+      var bs = box.querySelectorAll('.choice-btn');
+      for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
+        if (this.dataset.ok === '1') win(); else fail('Пока не то.');
+      });
+    } else if (t.type === 'order') {
+      box.innerHTML = '<label>Нажми на буквы по порядку</label><div class="order-slots" id="orderSlots"></div><div class="actions" id="letterButtons"></div>';
+      var chosen=[]; var letters=t.word.split('');
+      for(var j=letters.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=letters[j];letters[j]=letters[k];letters[k]=tmp;}
+      var slots=document.getElementById('orderSlots'); var lb=document.getElementById('letterButtons');
+      function draw(){var h='';for(var q=0;q<t.word.length;q++){var ch=chosen[q]||'';h+='<span class="order-slot '+(ch?'filled':'')+'">'+ch+'</span>';}slots.innerHTML=h;}
+      for(var n=0;n<letters.length;n++){(function(ch){var b=document.createElement('button');b.type='button';b.className='letter-btn';b.textContent=ch;b.addEventListener('click',function(){if(b.disabled)return;b.disabled=true;chosen.push(ch);draw();});lb.appendChild(b);})(letters[n]);}
+      draw();
+      checkBtn.addEventListener('click', function(e){e.preventDefault();if(chosen.length!==letters.length){error.textContent='Собери все буквы.';return;}if(t.answers.indexOf(norm(chosen.join('')))!==-1)win();else fail('Пока не то.');}, {once:true});
+    } else if (t.type === 'qr') {
+      box.innerHTML = '<label>Собери QR-код</label><div class="qr-grid" id="qrGrid"></div>';
+      checkBtn.style.display = 'none';
+      var order=[0,1,2,3];
+      for(var s=order.length-1;s>0;s--){var r=Math.floor(Math.random()*(s+1));var tt=order[s];order[s]=order[r];order[r]=tt;}
+      var grid=document.getElementById('qrGrid'); var sel=-1;
+      function paint(){grid.innerHTML='';for(var p=0;p<4;p++){var im=document.createElement('img');im.className='qr-tile'+(sel===p?' sel':'');im.src='data:image/png;base64,'+t.parts[order[p]];im.dataset.p=p;im.addEventListener('click',function(){var p2=parseInt(this.dataset.p,10);if(sel<0){sel=p2;paint();}else if(sel===p2){sel=-1;paint();}else{var tmp=order[sel];order[sel]=order[p2];order[p2]=tmp;sel=-1;paint();if(order.join('')==='0123')win();}});grid.appendChild(im);}}
+      paint();
+    }
+  }
+  hintBtn.addEventListener('click', function(){ hint.hidden = !hint.hidden; });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var val = norm(input.value);
-    if (!val) { error.textContent = 'Напиши ответ.'; return; }
-    if (accepted.indexOf(val) !== -1) {
-      error.textContent = '';
-      form.hidden = true;
-      success.hidden = false;
-      success.scrollIntoView({behavior:'smooth', block:'center'});
-    } else { error.textContent = 'Пока не то. Попробуй ещё раз или нажми «Подсказка».'; }
+    var t = TASKS[current];
+    if (t.type !== 'text') return;
+    var input = document.getElementById('answer');
+    var val = norm(input ? input.value : '');
+    if(!val){error.textContent='Напиши ответ.';return;}
+    if(t.answers.indexOf(val)!==-1)win();else fail('Пока не то.');
   });
-  document.getElementById('hintBtn').addEventListener('click', function(){ hint.hidden = !hint.hidden; });
+  render();
 })();
 </script>
 </body>
